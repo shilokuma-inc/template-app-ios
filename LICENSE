@@ -1,21 +1,38 @@
-MIT License
+Copyright (c) 2026 Takumi Muraishi. All rights reserved.
 
-Copyright (c) 2024 Shilokuma Inc.
+This repository is public so that its development history can be read.
+It is NOT open source, and no license is granted.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Except as permitted by applicable law or by the GitHub Terms of Service
+(viewing and forking this repository on GitHub), you may not copy, modify,
+merge, publish, distribute, sublicense, sell, or submit to any app store any
+part of this repository without prior written permission from the copyright
+holder. This applies to everything in the repository that the copyright
+holder owns, including:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+- the source code, project files, scripts and workflows
+- the artwork (characters, backgrounds, items, logo and app icon)
+- the App Store text, screenshots and creative assets
+- the documentation
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+The name, the icon and the characters of the app built from this repository
+identify that app. They may not be used to name, present or promote any other
+app or product.
+
+Third-party materials
+
+Materials in this repository that belong to other owners (for example fonts,
+music, sound effects and Swift packages resolved by Xcode) stay under their
+own licenses. This notice does not change those licenses.
+
+Earlier revisions
+
+Revisions of this repository, and of the template repository it was created
+from, published before this notice was added on December 3, 2026 carried the
+MIT License. That license applies only to those revisions as they were
+published. It does not apply to this revision or to any later one.
+
+THE CONTENTS OF THIS REPOSITORY ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR
+ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE CONTENTS OF THIS
+REPOSITORY.
