@@ -85,6 +85,7 @@ scripts/rename.sh MyApp
 - 作業ツリーがクリーンな状態で実行し、実行後に `git diff` で差分を確認してコミットしてください
 - テンプレートから作成したリポジトリには Discussions の設定が引き継がれず、無効のままになります（AskHub は依頼と質問を Discussion に写します）。スクリプトは `gh repo edit --enable-discussions` で有効にするため、`gh` で認証済みで、リポジトリの管理者権限が必要です
 - Discussions を有効にできなかったときは、リネームは止めずに警告と手順を表示します。表示された手順で有効にしてください
+- 著作権表示の年を、実行した年に揃えます（`LICENSE` の 1 行目・README の License 節・`AppStore/metadata/shared.json` の `copyright`・[IOSTemplateApp/Copyright/AppCopyright.swift](IOSTemplateApp/Copyright/AppCopyright.swift) の `AppCopyright.notice` の 4 か所）。年はそのアプリの最初のリリースの年です。翌年に出すなど別の年にするときは `COPYRIGHT_YEAR=2027 scripts/rename.sh MyApp` のように渡すか、後からこの 4 か所を直します。食い違うと Unit テストの `AppCopyrightTests` が落ちます
 
 ### 3. 署名情報を設定する
 
@@ -275,6 +276,13 @@ App Store のプロダクトページに載せるものは、`AppStore/` の JSO
 - Asset Library の画像の参照名（`referenceName`）はライブラリの中で一意です。以前は「置き場所 言語 バージョン」だけで名前を付けていたので、同じバージョンに上げ直すと前回の画像と名前が重なり、`409 ENTITY_ERROR.ATTRIBUTE.INVALID.DUPLICATE` で止まりました。今は、参照名に画像の MD5 の先頭 8 文字を入れ、同じ名前の画像があれば上げ直さずに使います（2026-11 に idfa-vault-ios・prime-pick-ios で起きました）
 - 反映したら、App Store Connect のプレビューで iPhone / iPad の見え方を確かめてから審査に出します
 
+**アプリ内の著作権表示**
+
+- アプリ内の著作権表示は [IOSTemplateApp/Copyright/CopyrightNoticeView.swift](IOSTemplateApp/Copyright/CopyrightNoticeView.swift) です。テンプレートには設定・ライセンスの画面が無いので、ホーム画面の下に出しています
+- 設定やライセンスの画面を作ったら、`CopyrightNoticeView` をそちらに移し、UI テストの `testCopyrightNoticeIsShown` もその画面を開いて確かめるように直します。表示は消しません（第三者に複製されたときに、権利を示す手がかりになります）
+- 年と名義は `LICENSE` の 1 行目・README の License 節・`AppStore/metadata/shared.json` の `copyright`・[IOSTemplateApp/Copyright/AppCopyright.swift](IOSTemplateApp/Copyright/AppCopyright.swift) の `AppCopyright.notice` の 4 か所で揃えます。食い違うと Unit テストの `AppCopyrightTests` が落ちます（リポジトリのファイルを `#filePath` からたどって読むので、ソースの無い環境、たとえばビルド済みのテストだけを実機で流すときは、落ちずに飛ばします。CI では必ず流れます）
+- 説明文（無断で複製・改変・再配布できないこと）は `Localizable.xcstrings` に訳を書いています。`AppStore/languages.json` に言語を足したら、ここにも足します
+
 **審査に出す前に App Store Connect で手入力するもの**
 
 API が無い・アカウントで一度だけ行うなど、ワークフローで反映できないものです。
@@ -290,6 +298,11 @@ API が無い・アカウントで一度だけ行うなど、ワークフロー�
 | App プレビュー（動画。任意） | ワークフローでは反映していません。載せるときは App Store Connect のメディアマネージャで追加します |
 
 流す順は、（2 つ目以降のバージョンでは App Store Connect でバージョンを作ってから）`Metadata/App Store` を dry-run で実行して Job Summary の差分を確かめ → `dry_run` を外して実行 → 最後に出る「審査に出す前に App Store Connect で入力が要るもの」を App Store Connect で埋める、です。
+
+**提出前のチェックリスト**
+
+- [ ] 審査に出すビルドで、アプリ内の著作権表示（`© <年> Takumi Muraishi. All rights reserved.` と説明文）が画面に出ている
+- [ ] App Store Connect のバージョンの「著作権」の欄が、`AppStore/metadata/shared.json` の `copyright`（アプリ内の表示と同じ値）になっている。`Metadata/App Store` が書き込みます。dry-run が最後まで成功し（`TODO:` が残っていると著作権を比べる前に止まります）、Job Summary の著作権が「変更なし」になっていることで確かめます
 
 ## 構成
 
@@ -333,4 +346,4 @@ API が無い・アカウントで一度だけ行うなど、ワークフロー�
 - フォントや音など第三者の素材は、それぞれのライセンスのままです
 - 2026 年 12 月 3 日にこの表示を入れる前の版は MIT License でした。その許諾は当時の版には引き続き及びますが、この表示を入れた後に加えた内容・変えた内容には及びません
 
-このテンプレートから作ったアプリは、この `LICENSE` と License の節をそのまま引き継ぎます。作った年が 2026 年でなければ、`LICENSE`・この節・`AppStore/metadata/shared.json` の `copyright` の年を、そのアプリの最初のリリースの年に直してください。
+このテンプレートから作ったアプリは、この `LICENSE` と License の節をそのまま引き継ぎます。著作権表示の年はそのアプリの最初のリリースの年で、`scripts/rename.sh` が実行した年に揃えます。別の年にするときは、`LICENSE` の 1 行目・この節・`AppStore/metadata/shared.json` の `copyright`・`IOSTemplateApp/Copyright/AppCopyright.swift` の 4 か所を直してください（食い違うと Unit テストの `AppCopyrightTests` が落ちます）。

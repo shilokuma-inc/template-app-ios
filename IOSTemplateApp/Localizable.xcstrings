@@ -1,0 +1,23 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "The program, artwork, and text of this app are protected by copyright. They may not be copied, modified, or redistributed without permission." : {
+      "comment" : "アプリ内の著作権表示の説明文（CopyrightNoticeView）",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The program, artwork, and text of this app are protected by copyright. They may not be copied, modified, or redistributed without permission."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアプリのプログラム・絵・文章は、著作権で保護されています。許可なく複製・改変・再配布することはできません。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
