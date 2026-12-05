@@ -9,6 +9,9 @@
 #   NewAppName  新しいプロジェクト名。英字で始まる英数字のみ（例: MyApp）
 #   owner/repo  README のバッジ URL と Discussions の有効化に使う GitHub リポジトリ。省略時は origin から推定する
 #
+# 著作権表示の年は、実行した年に揃える（LICENSE・README の License 節・AppStore/metadata/shared.json・アプリ内の AppCopyright）。
+# 最初のリリースが別の年になるなら、COPYRIGHT_YEAR=2027 scripts/rename.sh <NewAppName> のように年を渡す
+#
 # 実行後に行うこと:
 #   - Configs/Project.xcconfig の DEVELOPMENT_TEAM / APP_BUNDLE_IDENTIFIER を書き換える
 #   - 差分を確認してコミットする
@@ -36,6 +39,12 @@ if [[ -z "$NEW_REPO" ]]; then
 fi
 if [[ ! "$NEW_REPO" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]; then
   echo "GitHub リポジトリ（owner/repo）を特定できません。第 2 引数で指定してください" >&2
+  exit 1
+fi
+
+COPYRIGHT_YEAR="${COPYRIGHT_YEAR:-$(date +%Y)}"
+if [[ ! "$COPYRIGHT_YEAR" =~ ^[0-9]{4}$ ]]; then
+  echo "COPYRIGHT_YEAR は 4 桁の年で指定してください: $COPYRIGHT_YEAR" >&2
   exit 1
 fi
 
@@ -74,7 +83,19 @@ git ls-files -z \
       echo "  $file"
     done
 
-# 3) GitHub リポジトリの Discussions を有効にする（AskHub は依頼と質問を Discussion に写す）
+# 3) 著作権表示の年を揃える。年は最初にリリースした年で、リリースのたびには変えない。
+# 4 か所の年と名義が食い違うと、Unit テストの AppCopyrightTests が落ちる
+echo "==> 著作権表示の年を ${COPYRIGHT_YEAR} に揃える"
+for file in LICENSE README.md AppStore/metadata/shared.json "${NEW_NAME}/Copyright/AppCopyright.swift"; do
+  if [[ ! -f "$file" ]]; then
+    echo "  警告: $file が見つかりません。著作権表示の年を手で揃えてください" >&2
+    continue
+  fi
+  YEAR="$COPYRIGHT_YEAR" perl -pi -e 's/(Copyright \(c\) |© )\d{4}( Takumi Muraishi)/$1$ENV{YEAR}$2/g' "$file"
+  echo "  $file"
+done
+
+# 4) GitHub リポジトリの Discussions を有効にする（AskHub は依頼と質問を Discussion に写す）
 #    gh が無い・権限が無いなどで有効にできなくても、リネームは止めずに手順を表示する
 echo "==> Discussions を有効化"
 if ! command -v gh >/dev/null 2>&1; then
@@ -98,5 +119,6 @@ fi
 echo
 echo "完了しました。続けて以下を行ってください:"
 echo "  1. Configs/Project.xcconfig の DEVELOPMENT_TEAM と APP_BUNDLE_IDENTIFIER を書き換える"
-echo "  2. git diff で差分を確認し、コミットする"
-echo "  3. App Store に出す前に、AppStore/metadata/*.json・AppStore/app_info.json・AppStore/review_notes.txt・AppStore/creative/src/creative.html の TODO: を書き換える"
+echo "  2. 著作権表示の年を ${COPYRIGHT_YEAR} にした。最初のリリースの年と違えば、LICENSE・README の License 節・AppStore/metadata/shared.json・${NEW_NAME}/Copyright/AppCopyright.swift の 4 か所を直す"
+echo "  3. git diff で差分を確認し、コミットする"
+echo "  4. App Store に出す前に、AppStore/metadata/*.json・AppStore/app_info.json・AppStore/review_notes.txt・AppStore/creative/src/creative.html の TODO: を書き換える"
