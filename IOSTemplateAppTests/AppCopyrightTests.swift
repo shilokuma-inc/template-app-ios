@@ -14,10 +14,9 @@ struct AppCopyrightTests {
         .deletingLastPathComponent()
         .deletingLastPathComponent()
 
-    /// リポジトリのファイルを読めるか。ビルド済みのテストだけを実機で流すときなど、ソースの無い環境では確かめない
-    nonisolated private static let canReadRepository = FileManager.default.fileExists(
-        atPath: repository.appendingPathComponent("LICENSE").path
-    )
+    /// テストのソースを読めるか。ビルド済みのテストだけを実機で流すときなど、ソースの無い環境では確かめない。
+    /// LICENSE の有無で決めると、LICENSE を消したときに検査ごと飛んでしまうので、このファイル自身の有無で決める
+    nonisolated private static let canReadRepository = FileManager.default.fileExists(atPath: #filePath)
 
     private static func read(_ path: String) throws -> String {
         try String(contentsOf: repository.appendingPathComponent(path), encoding: .utf8)
