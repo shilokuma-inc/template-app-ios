@@ -280,7 +280,7 @@ App Store のプロダクトページに載せるものは、`AppStore/` の JSO
 
 - アプリ内の著作権表示は [IOSTemplateApp/Copyright/CopyrightNoticeView.swift](IOSTemplateApp/Copyright/CopyrightNoticeView.swift) です。テンプレートには設定・ライセンスの画面が無いので、ホーム画面の下に出しています
 - 設定やライセンスの画面を作ったら、`CopyrightNoticeView` をそちらに移し、UI テストの `testCopyrightNoticeIsShown` もその画面を開いて確かめるように直します。表示は消しません（第三者に複製されたときに、権利を示す手がかりになります）
-- 年と名義は `LICENSE` の 1 行目・README の License 節・`AppStore/metadata/shared.json` の `copyright`・[IOSTemplateApp/Copyright/AppCopyright.swift](IOSTemplateApp/Copyright/AppCopyright.swift) の `AppCopyright.notice` の 4 か所で揃えます。食い違うと Unit テストの `AppCopyrightTests` が落ちます
+- 年と名義は `LICENSE` の 1 行目・README の License 節・`AppStore/metadata/shared.json` の `copyright`・[IOSTemplateApp/Copyright/AppCopyright.swift](IOSTemplateApp/Copyright/AppCopyright.swift) の `AppCopyright.notice` の 4 か所で揃えます。食い違うと Unit テストの `AppCopyrightTests` が落ちます（リポジトリのファイルを `#filePath` からたどって読むので、ソースの無い環境、たとえばビルド済みのテストだけを実機で流すときは、落ちずに飛ばします。CI では必ず流れます）
 - 説明文（無断で複製・改変・再配布できないこと）は `Localizable.xcstrings` に訳を書いています。`AppStore/languages.json` に言語を足したら、ここにも足します
 
 **審査に出す前に App Store Connect で手入力するもの**
@@ -302,7 +302,7 @@ API が無い・アカウントで一度だけ行うなど、ワークフロー�
 **提出前のチェックリスト**
 
 - [ ] 審査に出すビルドで、アプリ内の著作権表示（`© <年> Takumi Muraishi. All rights reserved.` と説明文）が画面に出ている
-- [ ] App Store Connect のバージョンの「著作権」の欄が、`AppStore/metadata/shared.json` の `copyright`（アプリ内の表示と同じ値）になっている。`Metadata/App Store` が書き込むので、dry-run の差分に著作権が出なければ揃っています
+- [ ] App Store Connect のバージョンの「著作権」の欄が、`AppStore/metadata/shared.json` の `copyright`（アプリ内の表示と同じ値）になっている。`Metadata/App Store` が書き込みます。dry-run が最後まで成功し（`TODO:` が残っていると著作権を比べる前に止まります）、Job Summary の著作権が「変更なし」になっていることで確かめます
 
 ## 構成
 
